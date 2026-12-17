@@ -1,59 +1,53 @@
-/* AvtoIjara Component & Layout Refinements */
+/* AvtoIjara v2 — Nordic Frost & Obsidian Atelier Styles */
 
-/* Subtle winter frosted glass surface */
-.winter-glass {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.frost-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
-.winter-glass-dark {
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.winter-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
-/* Festive winter header subtle frost line */
-.winter-frost-edge {
-  box-shadow: 0 1px 0 0 rgba(148, 163, 184, 0.22), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-}
-
-/* Clean custom scrollbar */
+/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f4f4f5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #d4d4d8;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a1a1aa;
 }
 
-/* Gentelella v4 inspired Admin theme tokens */
+/* Redesigned Graphite Gentelella Admin Theme */
 .gentelella-sidebar {
-  background-color: #2a3f54;
-  color: #e7e7e7;
+  background-color: #111827;
+  color: #e5e7eb;
 }
 
 .gentelella-sidebar-link-active {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: #2563eb;
   color: #ffffff;
-  box-shadow: inset 3px 0 0 #38bdf8;
 }
 
 .gentelella-topbar {
-  background-color: #ededed;
-  border-bottom: 1px solid #d9dee4;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e4e4e7;
 }
 
 .gentelella-canvas {
-  background-color: #f7f7f7;
+  background-color: #f4f5f7;
 }

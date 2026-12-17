@@ -43,7 +43,12 @@ export default function Dashboard() {
   }, [cars, users, requests]);
 
   const categoryBreakdown = useMemo(() => {
-    const maxCount = Math.max(1, cars.length);
+    const maxCount = Math.max(
+      1,
+      ...CAR_CATEGORIES.map(
+        (cat) => cars.filter((c) => c.category === cat).length
+      )
+    );
     return CAR_CATEGORIES.map((cat) => {
       const count = cars.filter((c) => c.category === cat).length;
       return {
@@ -73,70 +78,69 @@ export default function Dashboard() {
       sub: 'Katalogdagi avtomobillar',
       value: metrics.totalCars,
       icon: Car,
-      tone: 'text-sky-600 bg-sky-50',
+      accent: 'text-blue-600 bg-blue-50',
     },
     {
       label: 'Total Users',
       sub: "Ro'yxatdan o'tganlar",
       value: metrics.totalUsers,
       icon: Users,
-      tone: 'text-indigo-600 bg-indigo-50',
+      accent: 'text-zinc-900 bg-zinc-100',
     },
     {
       label: 'Total Requests',
       sub: 'Barcha arizalar',
       value: metrics.totalRequests,
       icon: ClipboardList,
-      tone: 'text-slate-700 bg-slate-100',
+      accent: 'text-blue-600 bg-blue-50',
     },
     {
       label: 'Pending Requests',
       sub: 'Kutilayotgan arizalar',
       value: metrics.pendingRequests,
       icon: Clock,
-      tone: 'text-amber-600 bg-amber-50',
+      accent: 'text-amber-700 bg-amber-50',
     },
     {
       label: 'Approved Requests',
       sub: 'Tasdiqlangan arizalar',
       value: metrics.approvedRequests,
       icon: CheckCircle2,
-      tone: 'text-emerald-600 bg-emerald-50',
+      accent: 'text-emerald-700 bg-emerald-50',
     },
     {
       label: 'Total Revenue',
       sub: 'Tasdiqlangan tushum',
       value: formatCurrency(metrics.totalRevenue),
       icon: DollarSign,
-      tone: 'text-emerald-700 bg-emerald-50',
+      accent: 'text-emerald-700 bg-emerald-50',
     },
   ];
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900">
-            Dashboard Umumiy Ko'rinishi
+          <h1 className="font-display text-2xl font-extrabold text-zinc-950">
+            Admin Boshqaruv Markazi
           </h1>
-          <p className="text-sm text-slate-500">
-            Barcha ko'rsatkichlar localStorage ma'lumotlaridan real vaqtda
-            hisoblanadi.
+          <p className="text-sm text-zinc-500">
+            Gentelella v4 uslubida real vaqtli ko'rsatkichlar (localStorage).
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
           <Link
             to="/admin/add-car"
-            className="px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700 transition-colors"
+            className="px-4 py-2 rounded-full bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors"
           >
             + Yangi avtomobil
           </Link>
           <Link
             to="/admin/requests"
-            className="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors"
+            className="px-4 py-2 rounded-full border border-zinc-300 bg-white text-zinc-800 text-xs font-semibold hover:border-zinc-900 transition-colors"
           >
-            Arizalarni ko'rish
+            Arizalar
           </Link>
         </div>
       </div>
@@ -148,19 +152,19 @@ export default function Dashboard() {
           return (
             <div
               key={card.label}
-              className="bg-white rounded-xl border border-slate-200 p-5 flex items-center justify-between gap-4"
+              className="bg-white rounded-2xl border border-zinc-200 p-5 flex items-start justify-between gap-4"
             >
               <div>
-                <p className="text-xs font-semibold text-slate-500">
+                <p className="text-xs font-semibold text-zinc-500">
                   {card.label}
                 </p>
-                <p className="mt-1 font-mono-num text-2xl font-bold text-slate-950">
+                <p className="mt-2 font-mono-num text-2xl font-bold text-zinc-950">
                   {card.value}
                 </p>
-                <p className="mt-1 text-xs text-slate-400">{card.sub}</p>
+                <p className="mt-1 text-xs text-zinc-400">{card.sub}</p>
               </div>
               <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${card.tone}`}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${card.accent}`}
               >
                 <Icon className="w-5 h-5" />
               </div>
@@ -169,90 +173,91 @@ export default function Dashboard() {
         })}
       </div>
 
-      {/* Analytics Row */}
+      {/* Analytics Visual + Recent Requests */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Category Distribution */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 space-y-5">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="font-display text-base font-bold text-slate-900">
-              Avtopark tarkibi (kategoriyalar)
+        {/* Vertical Column Bar Chart by Category */}
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-zinc-200 p-6 space-y-6">
+          <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+            <h2 className="font-display text-base font-bold text-zinc-950">
+              Kategoriyalar bo'yicha avtopark
             </h2>
             <Link
               to="/admin/cars"
-              className="text-xs font-semibold text-sky-700 hover:underline inline-flex items-center gap-1"
+              className="text-xs font-semibold text-blue-600 hover:underline inline-flex items-center gap-1"
+            >
+              <span>Jadval</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="h-44 flex items-end justify-between gap-3 pt-4 px-2 border-b border-zinc-100">
+            {categoryBreakdown.map((item) => (
+              <div
+                key={item.category}
+                className="flex-1 flex flex-col items-center gap-2 h-full justify-end"
+              >
+                <span className="font-mono-num text-xs font-bold text-zinc-800">
+                  {item.count}
+                </span>
+                <div className="w-full max-w-[36px] bg-zinc-100 rounded-t-lg h-28 flex items-end overflow-hidden">
+                  <div
+                    style={{ height: `${Math.max(10, item.percent)}%` }}
+                    className="w-full bg-blue-600 rounded-t-lg transition-all duration-300"
+                  />
+                </div>
+                <span className="text-[11px] font-medium text-zinc-500 truncate max-w-full pb-2">
+                  {item.category}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5 text-center">
+            <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
+              <p className="font-mono-num text-lg font-bold text-amber-800">
+                {metrics.pendingRequests}
+              </p>
+              <p className="text-[11px] font-medium text-amber-700">Pending</p>
+            </div>
+            <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/70">
+              <p className="font-mono-num text-lg font-bold text-emerald-800">
+                {metrics.approvedRequests}
+              </p>
+              <p className="text-[11px] font-medium text-emerald-700">Approved</p>
+            </div>
+            <div className="p-3 rounded-xl bg-rose-50/80 border border-rose-200/70">
+              <p className="font-mono-num text-lg font-bold text-rose-800">
+                {metrics.rejectedRequests}
+              </p>
+              <p className="text-[11px] font-medium text-rose-700">Rejected</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Recent Requests Table */}
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-zinc-200 p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+            <h2 className="font-display text-base font-bold text-zinc-950">
+              So'nggi mijoz arizalari
+            </h2>
+            <Link
+              to="/admin/requests"
+              className="text-xs font-semibold text-blue-600 hover:underline inline-flex items-center gap-1"
             >
               <span>Barchasi</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="space-y-3.5">
-            {categoryBreakdown.map((item) => (
-              <div key={item.category} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-700">
-                    {item.category}
-                  </span>
-                  <span className="font-mono-num font-semibold text-slate-900">
-                    {item.count} ta
-                  </span>
-                </div>
-                <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                  <div
-                    style={{ width: `${item.percent}%` }}
-                    className="h-full rounded-full bg-sky-600 transition-all duration-300"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
-            <div className="p-2.5 rounded-lg bg-amber-50">
-              <p className="font-mono-num text-base font-bold text-amber-800">
-                {metrics.pendingRequests}
-              </p>
-              <p className="text-[11px] text-amber-700">Pending</p>
-            </div>
-            <div className="p-2.5 rounded-lg bg-emerald-50">
-              <p className="font-mono-num text-base font-bold text-emerald-800">
-                {metrics.approvedRequests}
-              </p>
-              <p className="text-[11px] text-emerald-700">Approved</p>
-            </div>
-            <div className="p-2.5 rounded-lg bg-rose-50">
-              <p className="font-mono-num text-base font-bold text-rose-800">
-                {metrics.rejectedRequests}
-              </p>
-              <p className="text-[11px] text-rose-700">Rejected</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Recent Requests */}
-        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="font-display text-base font-bold text-slate-900">
-              So'nggi mijoz arizalari
-            </h2>
-            <Link
-              to="/admin/requests"
-              className="text-xs font-semibold text-sky-700 hover:underline inline-flex items-center gap-1"
-            >
-              <span>Boshqarish</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
           {recentRequests.length === 0 ? (
-            <p className="py-10 text-center text-sm text-slate-500">
+            <p className="py-10 text-center text-sm text-zinc-500">
               Arizalar topilmadi.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-[11px] font-semibold text-slate-500">
+                  <tr className="border-b border-zinc-200 text-[11px] font-semibold text-zinc-500">
                     <th className="py-2.5 pr-3">ID</th>
                     <th className="py-2.5 px-3">Mijoz</th>
                     <th className="py-2.5 px-3">Avtomobil</th>
@@ -260,27 +265,27 @@ export default function Dashboard() {
                     <th className="py-2.5 pl-3 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
+                <tbody className="divide-y divide-zinc-100 text-xs">
                   {recentRequests.map((req) => (
-                    <tr key={req.id} className="hover:bg-slate-50/80">
-                      <td className="py-3 pr-3 font-mono-num font-semibold text-slate-800">
+                    <tr key={req.id} className="hover:bg-zinc-50">
+                      <td className="py-3 pr-3 font-mono-num font-bold text-zinc-900">
                         {req.id}
                       </td>
                       <td className="py-3 px-3">
-                        <p className="font-medium text-slate-900">
+                        <p className="font-semibold text-zinc-900">
                           {req.customerName}
                         </p>
-                        <p className="text-slate-500 font-mono-num">{req.phone}</p>
+                        <p className="text-zinc-500 font-mono-num">{req.phone}</p>
                       </td>
-                      <td className="py-3 px-3 text-slate-800 font-medium">
+                      <td className="py-3 px-3 text-zinc-800 font-medium">
                         {req.carName}
                       </td>
-                      <td className="py-3 px-3 text-slate-500 whitespace-nowrap">
+                      <td className="py-3 px-3 text-zinc-500 whitespace-nowrap">
                         {formatDate(req.createdAt)}
                       </td>
                       <td className="py-3 pl-3 text-right">
                         <span
-                          className={`inline-block font-semibold ${
+                          className={`font-bold ${
                             req.status === 'Approved'
                               ? 'text-emerald-700'
                               : req.status === 'Rejected'

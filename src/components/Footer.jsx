@@ -7,80 +7,86 @@ export default function Footer() {
   const snowfallOn = preferences?.snowfallEnabled !== false;
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div className="md:col-span-2 space-y-3">
+    <footer className="bg-zinc-100 text-zinc-700 border-t border-zinc-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div className="md:col-span-5 space-y-4">
             <Link
               to="/"
-              className="font-display text-xl font-bold text-white tracking-tight inline-block"
+              className="font-display text-2xl font-extrabold text-zinc-950 tracking-tight inline-block"
             >
               AvtoIjara
             </Link>
-            <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-              Toshkent va O'zbekiston bo'ylab qishki mavsumga to'liq tayyorlangan
-              ishonchli avtomobillar ijarasi. Shaffof narxlar, tezkor
-              rasmiylashtirish va 24/7 mijozlarni qo'llab-quvvatlash.
+            <p className="text-sm text-zinc-600 max-w-md leading-relaxed">
+              Qishki mavsum uchun maxsus tayyorlangan zamonaviy avtopark.
+              Shaffof kunlik tariflar, to'liq sug'urta va qulay onlayn band
+              qilish xizmati.
             </p>
-            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            <div className="pt-1 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() =>
                   updatePreferences({ snowfallEnabled: !snowfallOn })
                 }
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-900 text-xs font-medium text-slate-200 hover:bg-slate-800 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-300 bg-white text-xs font-semibold text-zinc-800 hover:border-zinc-900 transition-colors cursor-pointer"
               >
-                <Snowflake className="w-3.5 h-3.5 text-sky-400" />
+                <Snowflake className="w-3.5 h-3.5 text-blue-600" />
                 <span>
-                  {snowfallOn ? "Qor effektini o'chirish" : 'Qor effektini yoqish'}
+                  {snowfallOn ? "Qorni o'chirish" : 'Qorni yoqish'}
                 </span>
               </button>
               <a
                 href="/avtoijara-project.zip"
                 download="avtoijara-project.zip"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-900 text-xs font-medium text-slate-200 hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-950 text-white text-xs font-semibold hover:bg-blue-600 transition-colors"
               >
-                <Download className="w-3.5 h-3.5 text-sky-400" />
+                <Download className="w-3.5 h-3.5" />
                 <span>Loyihani yuklab olish (ZIP)</span>
               </a>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-white">Platforma</h4>
-            <ul className="space-y-2 text-sm text-slate-400">
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="font-display text-sm font-bold text-zinc-950">
+              Navigatsiya
+            </h4>
+            <ul className="space-y-2.5 text-sm text-zinc-600">
               <li>
-                <a href="#katalog" className="hover:text-white transition-colors">
+                <a href="#katalog" className="hover:text-blue-600 transition-colors">
                   Avtomobillar katalogi
                 </a>
               </li>
               <li>
-                <Link to="/add" className="hover:text-white transition-colors">
-                  Avtomobil taklif qilish
+                <Link to="/add" className="hover:text-blue-600 transition-colors">
+                  Mashina taklif qilish
                 </Link>
               </li>
               <li>
-                <Link to="/auth" className="hover:text-white transition-colors">
-                  Shaxsiy kabinet
+                <Link to="/auth" className="hover:text-blue-600 transition-colors">
+                  Kirish / Ro'yxatdan o'tish
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-white">Bog'lanish</h4>
-            <ul className="space-y-2 text-sm text-slate-400">
+          <div className="md:col-span-4 space-y-3">
+            <h4 className="font-display text-sm font-bold text-zinc-950">
+              Manzil va aloqa
+            </h4>
+            <ul className="space-y-2 text-sm text-zinc-600">
               <li>Toshkent sh., Amir Temur ko'chasi, 108</li>
-              <li className="font-mono-num">+998 71 200 45 67</li>
+              <li className="font-mono-num font-medium text-zinc-900">
+                +998 71 200 45 67
+              </li>
               <li>info@avtoijara.uz</li>
-              <li>Har kuni: 08:00 — 23:00</li>
+              <li>Ish vaqti: 08:00 — 23:00</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-10 pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <p>© {new Date().getFullYear()} AvtoIjara. Barcha huquqlar himoyalangan.</p>
-          <p>Qishki mavsum xavfsizlik standartlari asosida xizmat ko'rsatiladi.</p>
+          <p>Qishki avtomobil ijarasi platformasi</p>
         </div>
       </div>
     </footer>

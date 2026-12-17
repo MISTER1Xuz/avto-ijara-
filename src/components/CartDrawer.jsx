@@ -84,18 +84,17 @@ export default function CartDrawer() {
       role="dialog"
       aria-modal="true"
       aria-label="Ijara savati"
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-zinc-950/60 backdrop-blur-xs"
       onClick={() => setIsCartOpen(false)}
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="animate-drawer-in w-full max-w-md bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col"
+        className="animate-drawer-in w-full max-w-md bg-white h-full shadow-2xl border-l border-zinc-200 flex flex-col"
       >
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div className="px-6 py-5 border-b border-zinc-200 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-sky-600" />
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <ShoppingBag className="w-5 h-5 text-blue-600" />
+            <h2 className="font-display text-lg font-bold text-zinc-950">
               Ijara savati
             </h2>
           </div>
@@ -103,25 +102,23 @@ export default function CartDrawer() {
             type="button"
             onClick={() => setIsCartOpen(false)}
             aria-label="Savatni yopish"
-            className="w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-50 cursor-pointer"
+            className="w-9 h-9 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-600 hover:border-zinc-900 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Cart Items */}
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {cartItems.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
+              <div className="w-14 h-14 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-400 mb-4">
                 <ShoppingBag className="w-7 h-7" />
               </div>
-              <h3 className="font-display text-base font-semibold text-slate-900">
-                Savatingiz hozircha bo'sh
+              <h3 className="font-display text-base font-bold text-zinc-900">
+                Savatingiz bo'sh
               </h3>
-              <p className="mt-1 text-sm text-slate-500 max-w-xs">
-                Katalogdan o'zingizga yoqqan avtomobilni tanlab, ijara kunlarini
-                belgilang.
+              <p className="mt-1 text-sm text-zinc-500 max-w-xs">
+                Katalogdan avtomobil tanlab ijara kunlarini belgilang.
               </p>
             </div>
           ) : (
@@ -130,55 +127,55 @@ export default function CartDrawer() {
               return (
                 <div
                   key={car.id}
-                  className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex gap-3.5"
+                  className="p-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 flex gap-3.5"
                 >
                   <img
                     src={car.image}
                     alt={car.name}
                     referrerPolicy="no-referrer"
-                    className="w-20 h-16 rounded-lg object-cover bg-slate-200 shrink-0"
+                    className="w-20 h-16 rounded-xl object-cover bg-zinc-200 shrink-0"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-display text-sm font-semibold text-slate-900 truncate">
+                      <h4 className="font-display text-sm font-bold text-zinc-950 truncate">
                         {car.name}
                       </h4>
                       <button
                         type="button"
                         onClick={() => removeFromCart(car.id)}
                         aria-label={`${car.name} ni o'chirish`}
-                        className="text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                        className="text-zinc-400 hover:text-rose-600 transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
-                    <p className="text-xs text-slate-500 font-mono-num mt-0.5">
+                    <p className="text-xs text-zinc-500 font-mono-num mt-0.5">
                       {formatCurrency(car.dailyPrice)} / kun
                     </p>
 
-                    <div className="mt-2.5 flex items-center justify-between gap-2">
-                      <div className="inline-flex items-center border border-slate-200 rounded-md bg-white">
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center border border-zinc-200 rounded-full bg-white">
                         <button
                           type="button"
                           onClick={() => updateItemDays(car.id, days - 1)}
                           disabled={days <= 1}
-                          className="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center text-zinc-600 hover:bg-zinc-100 rounded-l-full disabled:opacity-40 cursor-pointer"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="px-2.5 text-xs font-semibold font-mono-num text-slate-900">
+                        <span className="px-2.5 text-xs font-semibold font-mono-num text-zinc-900">
                           {days} kun
                         </span>
                         <button
                           type="button"
                           onClick={() => updateItemDays(car.id, days + 1)}
-                          className="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-100 cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center text-zinc-600 hover:bg-zinc-100 rounded-r-full cursor-pointer"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>
 
-                      <span className="font-mono-num text-sm font-bold text-slate-950">
+                      <span className="font-mono-num text-sm font-bold text-zinc-950">
                         {formatCurrency(itemTotal)}
                       </span>
                     </div>
@@ -189,17 +186,16 @@ export default function CartDrawer() {
           )}
         </div>
 
-        {/* Footer / Checkout Form */}
         {cartItems.length > 0 && (
           <form
             onSubmit={handleCheckout}
-            className="p-6 border-t border-slate-200 bg-slate-50 space-y-4"
+            className="p-6 border-t border-zinc-200 bg-zinc-50 space-y-4"
           >
             <div className="space-y-3">
               <div>
                 <label
                   htmlFor="cart-customer-name"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-semibold text-zinc-700 mb-1"
                 >
                   Mijoz ismi
                 </label>
@@ -209,14 +205,14 @@ export default function CartDrawer() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Ism familiyangiz"
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="cart-phone"
-                  className="block text-xs font-medium text-slate-700 mb-1"
+                  className="block text-xs font-semibold text-zinc-700 mb-1"
                 >
                   Telefon raqami
                 </label>
@@ -226,29 +222,29 @@ export default function CartDrawer() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+998 90 123 45 67"
-                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 font-mono-num focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 bg-white text-sm font-mono-num text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
             </div>
 
             {error && (
-              <p className="text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+              <p className="text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
                 {error}
               </p>
             )}
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-200">
-              <span className="text-sm font-medium text-slate-700">
+            <div className="flex items-center justify-between pt-2 border-t border-zinc-200">
+              <span className="text-sm font-medium text-zinc-700">
                 Umumiy summa:
               </span>
-              <span className="font-mono-num text-xl font-bold text-slate-950">
+              <span className="font-mono-num text-xl font-bold text-zinc-950">
                 {formatCurrency(cartTotal)}
               </span>
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 px-4 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 transition-colors cursor-pointer"
+              className="w-full py-3.5 px-5 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors cursor-pointer"
             >
               Buyurtmani rasmiylashtirish
             </button>

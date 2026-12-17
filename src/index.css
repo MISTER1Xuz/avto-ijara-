@@ -2,9 +2,9 @@
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   }
 
   html {
@@ -22,16 +22,14 @@
   }
 }
 
-/* Tabular numbers utility */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Smooth settling micro-animations (compositor-only) */
 @keyframes toastSlideIn {
   from {
     opacity: 0;
-    transform: translate3d(24px, 0, 0);
+    transform: translate3d(20px, 0, 0);
   }
   to {
     opacity: 1;
@@ -42,7 +40,7 @@
 @keyframes modalFadeScale {
   from {
     opacity: 0;
-    transform: scale(0.97) translate3d(0, 8px, 0);
+    transform: scale(0.96) translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -61,29 +59,16 @@
   }
 }
 
-@keyframes gentleGarlandGlow {
-  0%, 100% {
-    opacity: 0.72;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 .animate-toast-in {
-  animation: toastSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: toastSlideIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-modal-in {
-  animation: modalFadeScale 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalFadeScale 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-drawer-in {
-  animation: drawerSlideLeft 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-garland {
-  animation: gentleGarlandGlow 3.2s ease-in-out infinite;
+  animation: drawerSlideLeft 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -92,8 +77,7 @@
   }
   .animate-toast-in,
   .animate-modal-in,
-  .animate-drawer-in,
-  .animate-garland {
+  .animate-drawer-in {
     animation: none !important;
   }
 }

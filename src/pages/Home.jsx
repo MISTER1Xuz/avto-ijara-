@@ -2,16 +2,16 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowDownRight,
-  Clock,
   Download,
   Heart,
+  LayoutGrid,
+  List,
   Mail,
   MapPin,
   Phone,
   RotateCcw,
   Search,
   Send,
-  ShieldCheck,
   Snowflake,
 } from 'lucide-react';
 import Navbar from '../components/Navbar.jsx';
@@ -37,9 +37,9 @@ export default function Home() {
   const [selectedYear, setSelectedYear] = useState('Barchasi');
   const [sortOrder, setSortOrder] = useState('default');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [viewMode, setViewMode] = useState('grid');
   const [selectedCar, setSelectedCar] = useState(null);
 
-  // Contact form state
   const [contactForm, setContactForm] = useState({
     name: '',
     phone: '',
@@ -144,347 +144,450 @@ export default function Home() {
   const snowfallOn = preferences?.snowfallEnabled !== false;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-white text-zinc-900">
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative bg-slate-950 overflow-hidden">
-          <div className="absolute inset-0">
-            <img
-              src="/src/assets/images/hero_winter_luxury_car_1797525790717.jpg"
-              alt="Qishki mavsumdagi premium avtomobil"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center opacity-80"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/72 to-slate-950/30" />
-          </div>
+        {/* Asymmetric Split Editorial Hero on Crisp Porcelain Grid */}
+        <section className="winter-grid-pattern border-b border-zinc-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Editorial Copy */}
+              <div className="lg:col-span-6 space-y-6">
+                <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 tracking-wide">
+                  <Snowflake className="w-4 h-4" />
+                  <span>Qishki kolleksiya 2026 · Bayramona tariflar</span>
+                </div>
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-            <div className="max-w-2xl space-y-6">
-              <div className="flex items-center gap-2 text-xs font-medium text-amber-300 tracking-wide">
-                <Snowflake className="w-4 h-4 text-sky-300 animate-garland" />
-                <span>Qishki mavsum · Bayramona maxsus takliflar</span>
+                <h1
+                  style={{ textWrap: 'balance' }}
+                  className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-zinc-950 leading-[1.08] tracking-tight"
+                >
+                  Orzuingizdagi avtomobilni bugunoq ijaraga oling!
+                </h1>
+
+                <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-xl">
+                  Qulay narxlar, ishonchli avtomobillar va tezkor xizmat. Barcha
+                  modellar qishki shinalar va iliq salon bilan topshiriladi.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="#katalog"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-zinc-950 text-white text-sm font-semibold hover:bg-blue-600 transition-colors whitespace-nowrap"
+                  >
+                    <span>Avtomobillarni ko'rish</span>
+                    <ArrowDownRight className="w-4 h-4" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updatePreferences({ snowfallEnabled: !snowfallOn })
+                    }
+                    className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full border border-zinc-300 bg-white text-zinc-800 text-sm font-medium hover:border-zinc-900 transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <Snowflake className="w-4 h-4 text-blue-600" />
+                    <span>{snowfallOn ? 'Qor: Yoqilgan' : "Qor: O'chirilgan"}</span>
+                  </button>
+
+                  <a
+                    href="/avtoijara-project.zip"
+                    download="avtoijara-project.zip"
+                    className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full border border-zinc-300 bg-white text-zinc-800 text-sm font-medium hover:border-blue-600 hover:text-blue-600 transition-colors whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>ZIP</span>
+                  </a>
+                </div>
+
+                {/* Quick Search Bar */}
+                <form
+                  onSubmit={handleHeroSearch}
+                  className="pt-2 flex flex-col sm:flex-row gap-2 max-w-lg"
+                >
+                  <div className="flex-1 relative">
+                    <Search className="w-4 h-4 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Modelni yozing (Malibu, Kia K5, BYD)..."
+                      className="w-full pl-11 pr-4 py-3 rounded-full border border-zinc-300 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="px-6 py-3 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    Qidirish
+                  </button>
+                </form>
               </div>
 
-              <h1
-                style={{ textWrap: 'balance' }}
-                className="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.12] tracking-tight"
-              >
-                Orzuingizdagi avtomobilni bugunoq ijaraga oling!
-              </h1>
+              {/* Right Framed Winter Showcase */}
+              <div className="lg:col-span-6">
+                <div className="relative rounded-3xl overflow-hidden border border-zinc-200 shadow-2xl shadow-zinc-200/80 aspect-[16/11] bg-zinc-950">
+                  <img
+                    src="/src/assets/images/hero_winter_luxury_car_1797525790717.jpg"
+                    alt="Qishki premium avtopark"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
+                    <div>
+                      <p className="text-xs font-medium text-blue-300">
+                        Qishki flagman taklif
+                      </p>
+                      <p className="font-display text-lg font-bold">
+                        Mercedes-Benz E-Class 4MATIC
+                      </p>
+                    </div>
+                    <a
+                      href="#katalog"
+                      className="px-4 py-2 rounded-full bg-white text-zinc-950 text-xs font-bold hover:bg-blue-50 transition-colors whitespace-nowrap"
+                    >
+                      Katalogga o'tish
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-              <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
-                Qulay narxlar, ishonchli avtomobillar va tezkor xizmat. Barcha
-                avtomobillar qishki shinalar va iliq salon bilan tayyorlangan.
+            {/* 4-Column Assurance Strip */}
+            <div className="mt-14 pt-8 border-t border-zinc-200 grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+              <div>
+                <p className="font-mono-num text-2xl font-bold text-zinc-950">
+                  {cars.length} ta
+                </p>
+                <p className="text-zinc-500 mt-0.5">Tayyor avtomobillar</p>
+              </div>
+              <div>
+                <p className="font-mono-num text-2xl font-bold text-zinc-950">
+                  100%
+                </p>
+                <p className="text-zinc-500 mt-0.5">Qishki shinalar nazorati</p>
+              </div>
+              <div>
+                <p className="font-mono-num text-2xl font-bold text-zinc-950">
+                  15 daqiqa
+                </p>
+                <p className="text-zinc-500 mt-0.5">Tezkor rasmiylashtirish</p>
+              </div>
+              <div>
+                <p className="font-mono-num text-2xl font-bold text-zinc-950">
+                  24 / 7
+                </p>
+                <p className="text-zinc-500 mt-0.5">Yo'lda texnik qo'llab-quvvatlash</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Catalog Section with Left Sidebar Filters */}
+        <section id="katalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-zinc-200">
+            <div>
+              <p className="text-xs font-semibold text-blue-600 tracking-wide">
+                Avtopark katalogi
               </p>
+              <h2 className="mt-1 font-display text-3xl font-bold text-zinc-950">
+                Barcha avtomobillar
+              </h2>
+            </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="#katalog"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-500 transition-colors shadow-lg shadow-sky-900/30 whitespace-nowrap"
-                >
-                  <span>Avtomobillarni ko'rish</span>
-                  <ArrowDownRight className="w-4 h-4" />
-                </a>
-
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-zinc-500 tabular-nums">
+                Natija:{' '}
+                <strong className="text-zinc-950">
+                  {filteredAndSortedCars.length} ta
+                </strong>
+              </span>
+              <div className="inline-flex p-1 rounded-full border border-zinc-200 bg-zinc-50">
                 <button
                   type="button"
-                  onClick={() =>
-                    updatePreferences({ snowfallEnabled: !snowfallOn })
-                  }
-                  className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md text-white text-sm font-medium hover:bg-white/15 transition-colors whitespace-nowrap cursor-pointer"
+                  onClick={() => setViewMode('grid')}
+                  aria-label="Katak ko'rinishi"
+                  className={`p-2 rounded-full transition-colors cursor-pointer ${
+                    viewMode === 'grid'
+                      ? 'bg-zinc-950 text-white'
+                      : 'text-zinc-600 hover:text-zinc-950'
+                  }`}
                 >
-                  <Snowflake className="w-4 h-4 text-sky-300" />
-                  <span>{snowfallOn ? 'Qor: Yoqilgan' : "Qor: O'chirilgan"}</span>
+                  <LayoutGrid className="w-4 h-4" />
                 </button>
-
-                <a
-                  href="/avtoijara-project.zip"
-                  download="avtoijara-project.zip"
-                  className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md text-white text-sm font-medium hover:bg-white/15 transition-colors whitespace-nowrap"
+                <button
+                  type="button"
+                  onClick={() => setViewMode('list')}
+                  aria-label="Ro'yxat ko'rinishi"
+                  className={`p-2 rounded-full transition-colors cursor-pointer ${
+                    viewMode === 'list'
+                      ? 'bg-zinc-950 text-white'
+                      : 'text-zinc-600 hover:text-zinc-950'
+                  }`}
                 >
-                  <Download className="w-4 h-4 text-amber-300" />
-                  <span>ZIP yuklab olish</span>
-                </a>
+                  <List className="w-4 h-4" />
+                </button>
               </div>
+            </div>
+          </div>
 
-              {/* Integrated Hero Quick Search */}
-              <form
-                onSubmit={handleHeroSearch}
-                className="mt-8 p-2 rounded-2xl winter-glass border border-white/30 shadow-xl flex flex-col sm:flex-row gap-2 max-w-xl"
-              >
-                <div className="flex-1 flex items-center gap-2.5 px-3">
-                  <Search className="w-4 h-4 text-slate-500 shrink-0" />
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Sticky Filter Rail */}
+            <aside className="lg:col-span-3 lg:sticky lg:top-24 bg-zinc-50 rounded-2xl border border-zinc-200 p-5 space-y-6">
+              <div>
+                <label className="block text-xs font-bold text-zinc-900 mb-2">
+                  Qidiruv
+                </label>
+                <div className="relative">
+                  <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Model yoki kategoriya bo'yicha qidirish (masalan: Malibu, Kia K5)..."
-                    className="w-full py-2 text-sm text-slate-900 placeholder:text-slate-500 bg-transparent focus:outline-none"
+                    placeholder="Avtomobil nomi..."
+                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
+              </div>
+
+              <div>
+                <p className="text-xs font-bold text-zinc-900 mb-2.5">
+                  Kategoriya
+                </p>
+                <div className="space-y-1">
+                  {['Barchasi', ...CAR_CATEGORIES].map((cat) => {
+                    const active = selectedCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setSelectedCategory(cat)}
+                        className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-zinc-950 text-white'
+                            : 'text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-950'
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="filter-year"
+                  className="block text-xs font-bold text-zinc-900 mb-2"
                 >
-                  Qidirish
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        {/* Catalog & Filter Section */}
-        <section id="katalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
-            <div>
-              <p className="text-xs font-semibold text-sky-700 tracking-wide">
-                Avtomobillar katalogi
-              </p>
-              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-950">
-                Qishki safarlarga tayyor avtopark
-              </h2>
-            </div>
-            <p className="text-sm text-slate-600 tabular-nums">
-              Jami ko'rsatilmoqda:{' '}
-              <span className="font-semibold text-slate-950">
-                {filteredAndSortedCars.length} ta avtomobil
-              </span>
-            </p>
-          </div>
-
-          {/* Filter & Sort Toolbar */}
-          <div className="mt-6 space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {/* Search */}
-              <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Avtomobil nomini yozing..."
-                  aria-label="Avtomobil nomi bo'yicha qidirish"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
-                />
+                  Ishlab chiqarilgan yili
+                </label>
+                <select
+                  id="filter-year"
+                  value={selectedYear}
+                  onChange={(e) => setSelectedYear(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                >
+                  <option value="Barchasi">Barcha yillar</option>
+                  {availableYears.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}-yil
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              {/* Year Filter */}
-              <select
-                value={selectedYear}
-                onChange={(e) => setSelectedYear(e.target.value)}
-                aria-label="Ishlab chiqarilgan yil"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"
-              >
-                <option value="Barchasi">Barcha yillar</option>
-                {availableYears.map((yr) => (
-                  <option key={yr} value={yr}>
-                    {yr}-yil
-                  </option>
-                ))}
-              </select>
-
-              {/* Price Sort */}
-              <select
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value)}
-                aria-label="Narx bo'yicha saralash"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer"
-              >
-                <option value="default">Saralash: Standart</option>
-                <option value="asc">Arzon → qimmat</option>
-                <option value="desc">Qimmat → arzon</option>
-              </select>
-
-              {/* Favorites Filter Button */}
-              <button
-                type="button"
-                onClick={() => setOnlyFavorites((prev) => !prev)}
-                className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
-                  onlyFavorites
-                    ? 'border-rose-200 bg-rose-50 text-rose-700'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                }`}
-              >
-                <Heart
-                  className={`w-4 h-4 ${onlyFavorites ? 'fill-current text-rose-600' : ''}`}
-                />
-                <span>Sevimlilar ({favorites.length})</span>
-              </button>
-            </div>
-
-            {/* Category Segmented Tabs */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-200/70 rounded-xl">
-                {['Barchasi', ...CAR_CATEGORIES].map((cat) => {
-                  const active = selectedCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat)}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                        active
-                          ? 'bg-white text-slate-950 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
+              <div>
+                <label
+                  htmlFor="filter-sort"
+                  className="block text-xs font-bold text-zinc-900 mb-2"
+                >
+                  Narx bo'yicha saralash
+                </label>
+                <select
+                  id="filter-sort"
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                >
+                  <option value="default">Standart tartib</option>
+                  <option value="asc">Arzon → qimmat</option>
+                  <option value="desc">Qimmat → arzon</option>
+                </select>
               </div>
 
-              {(searchQuery ||
-                selectedCategory !== 'Barchasi' ||
-                selectedYear !== 'Barchasi' ||
-                sortOrder !== 'default' ||
-                onlyFavorites) && (
+              <div className="pt-2 border-t border-zinc-200 space-y-2">
                 <button
                   type="button"
-                  onClick={handleResetFilters}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-sky-800 cursor-pointer"
+                  onClick={() => setOnlyFavorites((p) => !p)}
+                  className={`w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                    onlyFavorites
+                      ? 'border-rose-300 bg-rose-50 text-rose-700'
+                      : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-900'
+                  }`}
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Filtrlarni tozalash</span>
+                  <Heart
+                    className={`w-4 h-4 ${onlyFavorites ? 'fill-current text-rose-600' : ''}`}
+                  />
+                  <span>Sevimlilar ({favorites.length})</span>
                 </button>
+
+                {(searchQuery ||
+                  selectedCategory !== 'Barchasi' ||
+                  selectedYear !== 'Barchasi' ||
+                  sortOrder !== 'default' ||
+                  onlyFavorites) && (
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Filtrlarni tozalash</span>
+                  </button>
+                )}
+              </div>
+            </aside>
+
+            {/* Right Cars Showcase */}
+            <div className="lg:col-span-9">
+              {filteredAndSortedCars.length === 0 ? (
+                <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-12 text-center">
+                  <h3 className="font-display text-lg font-bold text-zinc-950">
+                    Mos avtomobillar topilmadi
+                  </h3>
+                  <p className="mt-1 text-sm text-zinc-600">
+                    Qidiruv yoki tanlangan filtrlarni tozalab qayta urinib ko'ring.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="mt-5 px-5 py-2.5 rounded-full bg-zinc-950 text-white text-sm font-semibold hover:bg-blue-600 transition-colors cursor-pointer"
+                  >
+                    Barchasini ko'rsatish
+                  </button>
+                </div>
+              ) : (
+                <div
+                  className={
+                    viewMode === 'list'
+                      ? 'space-y-5'
+                      : 'grid grid-cols-1 md:grid-cols-2 gap-6'
+                  }
+                >
+                  {filteredAndSortedCars.map((car) => (
+                    <CarCard
+                      key={car.id}
+                      car={car}
+                      layout={viewMode}
+                      isFavorite={favorites.includes(car.id)}
+                      onToggleFavorite={toggleFavorite}
+                      onViewDetails={(c) => setSelectedCar(c)}
+                      onAddToCart={handleAddToCart}
+                    />
+                  ))}
+                </div>
               )}
             </div>
           </div>
-
-          {/* Cars Grid / Empty State */}
-          {filteredAndSortedCars.length === 0 ? (
-            <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-12 text-center">
-              <h3 className="font-display text-lg font-semibold text-slate-900">
-                Mos avtomobillar topilmadi
-              </h3>
-              <p className="mt-1.5 text-sm text-slate-500 max-w-md mx-auto">
-                Qidiruv so'zi yoki tanlangan filtrlarga mos avtomobil mavjud emas.
-                Filtrlarni tozalab qayta urinib ko'ring.
-              </p>
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="mt-5 px-5 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 transition-colors cursor-pointer"
-              >
-                Barcha avtomobillarni ko'rish
-              </button>
-            </div>
-          ) : (
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredAndSortedCars.map((car) => (
-                <CarCard
-                  key={car.id}
-                  car={car}
-                  isFavorite={favorites.includes(car.id)}
-                  onToggleFavorite={toggleFavorite}
-                  onViewDetails={(c) => setSelectedCar(c)}
-                  onAddToCart={handleAddToCart}
-                />
-              ))}
-            </div>
-          )}
         </section>
 
-        {/* About Us Section */}
-        <section
-          id="haqimizda"
-          className="bg-white border-y border-slate-200 py-16 lg:py-20"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-5 space-y-4">
-                <p className="text-xs font-semibold text-sky-700 tracking-wide">
+        {/* Dark Midnight About Section */}
+        <section id="haqimizda" className="bg-zinc-950 text-white py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800">
+              <div className="max-w-2xl space-y-3">
+                <p className="text-xs font-semibold text-blue-400 tracking-wide">
                   Biz haqimizda
                 </p>
                 <h2
                   style={{ textWrap: 'balance' }}
-                  className="font-display text-2xl sm:text-3xl font-bold text-slate-950 leading-tight"
+                  className="font-display text-3xl sm:text-4xl font-bold leading-tight"
                 >
-                  Qishki yo'llarda ham ishonchli va qulay harakatlanish hamrohingiz
+                  Qishki yo'llar uchun ishonchli va qulay harakatlanish standarti
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  AvtoIjara — bu zamonaviy avtopark, shaffof narxlar va mijozlar
-                  xavfsizligini birinchi o'ringa qo'yadigan raqamli avtomobil
-                  ijarasi platformasi. Siz nafaqat avtomobil ijaraga olishingiz,
-                  balki shaxsiy avtomobilingizni ham hamkorlik asosida ijaraga
-                  taklif qilishingiz mumkin.
+              </div>
+              <Link
+                to="/add"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-500 transition-colors whitespace-nowrap self-start lg:self-auto"
+              >
+                Avtomobil taklif qilish
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-7 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+                <span className="font-mono-num text-xs font-semibold text-blue-400">
+                  01. Qishki xavfsizlik
+                </span>
+                <h3 className="font-display text-xl font-bold">
+                  Mavsumiy texnik nazorat
+                </h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  Avtoparkdagi barcha {cars.length} ta avtomobil qishki shinalar,
+                  antifriz va isitish tizimi tekshiruvidan muntazam o'tkaziladi.
                 </p>
-                <div className="pt-2">
-                  <Link
-                    to="/add"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
-                  >
-                    Avtomobilingizni taklif qiling
-                  </Link>
-                </div>
               </div>
 
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div className="p-6 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
-                  <Snowflake className="w-6 h-6 text-sky-600" />
-                  <h3 className="font-display text-base font-semibold text-slate-900">
-                    Qishki tayyorgarlik
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Barcha {cars.length} ta avtomobil mavsumiy qishki shinalar va
-                    isitish tizimi tekshiruvidan o'tgan.
-                  </p>
-                </div>
+              <div className="p-7 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+                <span className="font-mono-num text-xs font-semibold text-blue-400">
+                  02. Shaffof tariflar
+                </span>
+                <h3 className="font-display text-xl font-bold">
+                  Yashirin to'lovlarsiz
+                </h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  Kunlar sonini tanlaganingizda yakuniy summa oldindan aniq
+                  hisoblanadi va buyurtma darhol rasmiylashtiriladi.
+                </p>
+              </div>
 
-                <div className="p-6 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
-                  <Clock className="w-6 h-6 text-sky-600" />
-                  <h3 className="font-display text-base font-semibold text-slate-900">
-                    15 daqiqada topshirish
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Onlayn savat orqali buyurtma bering va ortiqcha qog'ozbozliksiz
-                    kalitni qabul qiling.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
-                  <ShieldCheck className="w-6 h-6 text-sky-600" />
-                  <h3 className="font-display text-base font-semibold text-slate-900">
-                    To'liq sug'urta
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Har bir avtomobil KASKO va OSAGO sug'urtasi hamda 24/7 texnik
-                    yordam bilan himoyalangan.
-                  </p>
-                </div>
+              <div className="p-7 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+                <span className="font-mono-num text-xs font-semibold text-blue-400">
+                  03. Hamkorlik imkoniyati
+                </span>
+                <h3 className="font-display text-xl font-bold">
+                  Avtomobilingiz daromad keltirsin
+                </h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  Shaxsiy avtomobilingizni platformaga taklif qiling — admin
+                  tasdiqlashi bilan katalogga qo'shiladi.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
         {/* Contact Section */}
-        <section id="aloqa" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-semibold text-sky-700 tracking-wide">
-                Aloqa markazi
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-950">
-                Savollaringiz bormi? Biz bilan bog'laning
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Uzoq muddatli korporativ ijara, bayram chegirmalari yoki
-                hamkorlik bo'yicha murojaat qoldiring.
-              </p>
+        <section id="aloqa" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+          <div className="rounded-3xl border border-zinc-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-sm">
+            <div className="lg:col-span-5 bg-zinc-900 text-white p-8 sm:p-10 flex flex-col justify-between space-y-8">
+              <div className="space-y-3">
+                <p className="text-xs font-semibold text-blue-400 tracking-wide">
+                  Aloqa markazi
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold">
+                  Biz bilan bog'laning
+                </h2>
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  Uzoq muddatli ijara yoki hamkorlik bo'yicha savollaringizni
+                  qoldiring.
+                </p>
+              </div>
 
-              <div className="space-y-3.5 pt-2 text-sm text-slate-700">
+              <div className="space-y-4 text-sm text-zinc-300">
                 <div className="flex items-center gap-3">
-                  <MapPin className="w-4.5 h-4.5 text-sky-600 shrink-0" />
-                  <span>Toshkent sh., Yunusobod tumani, Amir Temur ko'chasi, 108</span>
+                  <MapPin className="w-4 h-4 text-blue-400 shrink-0" />
+                  <span>Toshkent sh., Amir Temur ko'chasi, 108</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-4.5 h-4.5 text-sky-600 shrink-0" />
+                  <Phone className="w-4 h-4 text-blue-400 shrink-0" />
                   <span className="font-mono-num">+998 71 200 45 67</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Mail className="w-4.5 h-4.5 text-sky-600 shrink-0" />
+                  <Mail className="w-4 h-4 text-blue-400 shrink-0" />
                   <span>info@avtoijara.uz</span>
                 </div>
               </div>
@@ -492,13 +595,13 @@ export default function Home() {
 
             <form
               onSubmit={handleContactSubmit}
-              className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4"
+              className="lg:col-span-7 bg-white p-8 sm:p-10 space-y-4"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-medium text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-zinc-700 mb-1.5"
                   >
                     Ismingiz
                   </label>
@@ -510,13 +613,13 @@ export default function Home() {
                       setContactForm((p) => ({ ...p, name: e.target.value }))
                     }
                     placeholder="Masalan: Azizbek"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="block text-xs font-medium text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-zinc-700 mb-1.5"
                   >
                     Telefon raqamingiz
                   </label>
@@ -528,7 +631,7 @@ export default function Home() {
                       setContactForm((p) => ({ ...p, phone: e.target.value }))
                     }
                     placeholder="+998 90 123 45 67"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm font-mono-num text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 text-sm font-mono-num text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
               </div>
@@ -536,7 +639,7 @@ export default function Home() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-medium text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-zinc-700 mb-1.5"
                 >
                   Xabar matni
                 </label>
@@ -547,20 +650,20 @@ export default function Home() {
                   onChange={(e) =>
                     setContactForm((p) => ({ ...p, message: e.target.value }))
                   }
-                  placeholder="Qaysi avtomobil va necha kunlik ijara sizni qiziqtirmoqda?"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  placeholder="Qaysi avtomobil sizni qiziqtirmoqda?"
+                  className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
               {contactError && (
-                <p className="text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+                <p className="text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5">
                   {contactError}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Xabarni yuborish</span>

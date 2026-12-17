@@ -21,15 +21,18 @@ export default function Snowfall() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const flakeCount = width < 768 ? 28 : 48;
-    const flakes = Array.from({ length: flakeCount }, () => ({
+    const flakeCount = width < 768 ? 24 : 42;
+    const flakes = Array.from({ length: flakeCount }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1.4 + Math.random() * 2.6,
-      speedY: 0.45 + Math.random() * 0.85,
-      drift: (Math.random() - 0.5) * 0.45,
-      opacity: 0.28 + Math.random() * 0.45,
+      r: 2 + Math.random() * 3.2,
+      speedY: 0.4 + Math.random() * 0.75,
+      drift: (Math.random() - 0.5) * 0.38,
+      opacity: 0.25 + Math.random() * 0.45,
       phase: Math.random() * Math.PI * 2,
+      isCrystal: idx % 3 === 0,
+      rotation: Math.random() * Math.PI,
+      rotSpeed: (Math.random() - 0.5) * 0.012,
     }));
 
     const handleResize = () => {
@@ -40,31 +43,50 @@ export default function Snowfall() {
 
     window.addEventListener('resize', handleResize);
 
+    const drawCrystal = (x, y, radius, angle, opacity) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.strokeStyle = `rgba(147, 197, 253, ${opacity})`;
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < 3; i += 1) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(-radius, 0);
+        ctx.lineTo(radius, 0);
+        ctx.stroke();
+      }
+      ctx.restore();
+    };
+
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < flakes.length; i += 1) {
         const f = flakes[i];
-        f.phase += 0.012;
+        f.phase += 0.01;
         f.y += f.speedY;
-        f.x += f.drift + Math.sin(f.phase) * 0.25;
+        f.x += f.drift + Math.sin(f.phase) * 0.22;
+        f.rotation += f.rotSpeed;
 
-        if (f.y > height + 10) {
-          f.y = -10;
+        if (f.y > height + 12) {
+          f.y = -12;
           f.x = Math.random() * width;
         }
-        if (f.x > width + 10) {
-          f.x = -10;
-        } else if (f.x < -10) {
-          f.x = width + 10;
+        if (f.x > width + 12) {
+          f.x = -12;
+        } else if (f.x < -12) {
+          f.x = width + 12;
         }
 
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 238, 255, ${f.opacity})`;
-        ctx.shadowColor = 'rgba(56, 189, 248, 0.25)';
-        ctx.shadowBlur = 4;
-        ctx.fill();
+        if (f.isCrystal) {
+          drawCrystal(f.x, f.y, f.r * 1.4, f.rotation, f.opacity);
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 0.75, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(191, 219, 254, ${f.opacity})`;
+          ctx.fill();
+        }
       }
 
       animationFrameId = window.requestAnimationFrame(render);

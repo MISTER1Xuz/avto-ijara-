@@ -56,7 +56,6 @@ export default function AuthPage() {
       return;
     }
 
-    // Register
     const validationErrors = validateRegisterForm(form);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -86,60 +85,50 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col lg:flex-row">
-      {/* Left Visual Showcase */}
-      <div className="relative lg:w-1/2 bg-slate-950 text-white p-8 sm:p-12 flex flex-col justify-between overflow-hidden min-h-[260px]">
-        <img
-          src="/src/assets/images/hero_winter_luxury_car_1797525790717.jpg"
-          alt="AvtoIjara qishki avtopark"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover opacity-55"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/40" />
+    <div className="min-h-screen bg-zinc-950 relative flex flex-col justify-between p-6 sm:p-10 overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(37,99,235,0.22),_transparent_55%)] pointer-events-none" />
 
-        <div className="relative z-10 flex items-center justify-between">
-          <Link
-            to="/"
-            className="font-display text-2xl font-bold text-white tracking-tight"
-          >
-            AvtoIjara
-          </Link>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Bosh sahifaga</span>
-          </Link>
-        </div>
+      <header className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between">
+        <Link
+          to="/"
+          className="font-display text-2xl font-extrabold text-white tracking-tight"
+        >
+          AvtoIjara
+        </Link>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/80 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Katalogga qaytish</span>
+        </Link>
+      </header>
 
-        <div className="relative z-10 max-w-md space-y-3 my-8 lg:my-0">
-          <div className="flex items-center gap-2 text-xs font-medium text-sky-300">
-            <Snowflake className="w-4 h-4" />
-            <span>Qishki mavsum xizmati</span>
+      <main className="relative z-10 flex-1 flex items-center justify-center py-10">
+        <div className="w-full max-w-md bg-white rounded-3xl border border-zinc-200 shadow-2xl p-7 sm:p-9 space-y-6">
+          <div className="space-y-1 text-center">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600">
+              <Snowflake className="w-3.5 h-3.5" />
+              <span>AvtoIjara Kabineti</span>
+            </div>
+            <h1 className="font-display text-2xl font-extrabold text-zinc-950">
+              {mode === 'login' ? 'Xush kelibsiz!' : 'Yangi hisob ochish'}
+            </h1>
+            <p className="text-xs text-zinc-500">
+              {mode === 'login'
+                ? 'Davom etish uchun hisobingizga kiring.'
+                : "Ro'yxatdan o'tish uchun ma'lumotlaringizni kiriting."}
+            </p>
           </div>
-          <h1 className="font-display text-2xl sm:text-4xl font-bold leading-tight">
-            Tezkor bron qilish va shaxsiy boshqaruv kabineti
-          </h1>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Ro'yxatdan o'ting, sevimli avtomobillaringizni saqlang va ijara
-            arizalarini real vaqtda kuzating.
-          </p>
-        </div>
-      </div>
 
-      {/* Right Auth Form */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-          {/* Mode Tabs */}
-          <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl">
+          <div className="grid grid-cols-2 p-1 bg-zinc-100 rounded-full">
             <button
               type="button"
               onClick={() => switchMode('login')}
-              className={`py-2.5 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
+              className={`py-2 text-xs font-bold rounded-full transition-colors cursor-pointer ${
                 mode === 'login'
-                  ? 'bg-white text-slate-950 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-zinc-950 text-white'
+                  : 'text-zinc-600 hover:text-zinc-950'
               }`}
             >
               Kirish
@@ -147,31 +136,20 @@ export default function AuthPage() {
             <button
               type="button"
               onClick={() => switchMode('register')}
-              className={`py-2.5 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
+              className={`py-2 text-xs font-bold rounded-full transition-colors cursor-pointer ${
                 mode === 'register'
-                  ? 'bg-white text-slate-950 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-zinc-950 text-white'
+                  : 'text-zinc-600 hover:text-zinc-950'
               }`}
             >
               Ro'yxatdan o'tish
             </button>
           </div>
 
-          <div>
-            <h2 className="font-display text-xl font-bold text-slate-950">
-              {mode === 'login' ? 'Akkauntga kirish' : 'Yangi akkaunt yaratish'}
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              {mode === 'login'
-                ? 'Email va parolingizni kiriting.'
-                : "Quyidagi ma'lumotlarni to'ldiring."}
-            </p>
-          </div>
-
           {serverError && (
             <div
               role="alert"
-              className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
+              className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700"
             >
               {serverError}
             </div>
@@ -182,7 +160,7 @@ export default function AuthPage() {
               <div>
                 <label
                   htmlFor="auth-name"
-                  className="block text-xs font-medium text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-zinc-700 mb-1"
                 >
                   Ismingiz
                 </label>
@@ -194,7 +172,7 @@ export default function AuthPage() {
                     setForm((p) => ({ ...p, name: e.target.value }))
                   }
                   placeholder="Masalan: Dilshod Rahimov"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
                 {errors.name && (
                   <p className="mt-1 text-xs text-rose-600">{errors.name}</p>
@@ -205,7 +183,7 @@ export default function AuthPage() {
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium text-slate-700 mb-1.5"
+                className="block text-xs font-semibold text-zinc-700 mb-1"
               >
                 Email manzil
               </label>
@@ -217,7 +195,7 @@ export default function AuthPage() {
                   setForm((p) => ({ ...p, email: e.target.value }))
                 }
                 placeholder="email@example.com"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
               {errors.email && (
                 <p className="mt-1 text-xs text-rose-600">{errors.email}</p>
@@ -228,7 +206,7 @@ export default function AuthPage() {
               <div>
                 <label
                   htmlFor="auth-phone"
-                  className="block text-xs font-medium text-slate-700 mb-1.5"
+                  className="block text-xs font-semibold text-zinc-700 mb-1"
                 >
                   Telefon raqam
                 </label>
@@ -240,7 +218,7 @@ export default function AuthPage() {
                     setForm((p) => ({ ...p, phone: e.target.value }))
                   }
                   placeholder="+998 90 123 45 67"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm font-mono-num text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full px-4 py-2.5 rounded-xl border border-zinc-200 text-sm font-mono-num text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
                 {errors.phone && (
                   <p className="mt-1 text-xs text-rose-600">{errors.phone}</p>
@@ -251,7 +229,7 @@ export default function AuthPage() {
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium text-slate-700 mb-1.5"
+                className="block text-xs font-semibold text-zinc-700 mb-1"
               >
                 Parol
               </label>
@@ -264,7 +242,7 @@ export default function AuthPage() {
                     setForm((p) => ({ ...p, password: e.target.value }))
                   }
                   placeholder="••••••••"
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  className="w-full pl-4 pr-11 py-2.5 rounded-xl border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
                 <button
                   type="button"
@@ -272,7 +250,7 @@ export default function AuthPage() {
                   aria-label={
                     showPassword ? 'Parolni yashirish' : "Parolni ko'rsatish"
                   }
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-800 p-1 cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -288,33 +266,34 @@ export default function AuthPage() {
 
             <button
               type="submit"
-              className="w-full py-3 px-4 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 transition-colors cursor-pointer"
+              className="w-full py-3.5 px-5 rounded-full bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition-colors cursor-pointer"
             >
               {mode === 'login' ? 'Kirish' : "Ro'yxatdan o'tish"}
             </button>
           </form>
 
-          {/* Admin Demo Access Helper */}
-          <div className="pt-4 border-t border-slate-100">
-            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between gap-3">
-              <div className="text-xs text-slate-600 space-y-0.5">
-                <p className="font-semibold text-slate-800 flex items-center gap-1.5">
-                  <KeyRound className="w-3.5 h-3.5 text-sky-600" />
-                  <span>Admin demo kirish</span>
-                </p>
-                <p className="font-mono-num">allsher@gmail.com / 123456789</p>
-              </div>
-              <button
-                type="button"
-                onClick={fillAdminDemo}
-                className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer"
-              >
-                To'ldirish
-              </button>
+          <div className="pt-4 border-t border-zinc-100 flex items-center justify-between gap-3">
+            <div className="text-xs text-zinc-500">
+              <p className="font-semibold text-zinc-800 flex items-center gap-1">
+                <KeyRound className="w-3.5 h-3.5 text-blue-600" />
+                <span>Admin kirish:</span>
+              </p>
+              <p className="font-mono-num">allsher@gmail.com / 123456789</p>
             </div>
+            <button
+              type="button"
+              onClick={fillAdminDemo}
+              className="px-3.5 py-1.5 rounded-full bg-zinc-950 text-white text-xs font-semibold hover:bg-blue-600 transition-colors cursor-pointer"
+            >
+              To'ldirish
+            </button>
           </div>
         </div>
-      </div>
+      </main>
+
+      <footer className="relative z-10 text-center text-xs text-zinc-500">
+        © {new Date().getFullYear()} AvtoIjara Platformasi
+      </footer>
     </div>
   );
 }
