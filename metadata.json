@@ -1,0 +1,8 @@
+{
+  "name": "AvtoIjara — Premium Avtomobil Ijarasi",
+  "description": "Qishki mavsumga moslashtirilgan zamonaviy avtomobil ijarasi platformasi, savat tizimi va Gentelella uslubidagi admin boshqaruv paneli.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

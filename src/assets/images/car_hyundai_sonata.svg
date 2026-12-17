@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgSonata" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="62%" stop-color="#F8FAFC"/>
+      <stop offset="63%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="bodySonata" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="48%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="glassSonata" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="shadowSonata" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgSonata)"/>
+  <ellipse cx="400" cy="436" rx="292" ry="34" fill="url(#shadowSonata)"/>
+  <!-- Fastback silhouette -->
+  <path d="M108 358 C115 316, 158 296, 238 286 L325 224 C372 204, 480 206, 560 246 L645 294 C682 308, 696 328, 696 358 L692 390 C692 399, 680 404, 660 404 L138 404 C118 404, 106 392, 108 358 Z" fill="url(#bodySonata)" stroke="#0284C7" stroke-width="1.5"/>
+  <!-- Sporty chrome trim -->
+  <path d="M145 316 C175 292, 235 282, 265 278" stroke="#E0F2FE" stroke-width="3" fill="none"/>
+  <path d="M256 286 L332 232 C368 214, 434 214, 434 214 L434 286 Z" fill="url(#glassSonata)"/>
+  <path d="M446 215 C500 220, 540 240, 608 286 L446 286 Z" fill="url(#glassSonata)"/>
+  <!-- LED Light Bar -->
+  <path d="M112 332 L175 322 L166 340 L110 342 Z" fill="#FDE68A"/>
+  <path d="M658 310 L692 324 L690 342 L654 334 Z" fill="#EF4444"/>
+  <g transform="translate(225,400)">
+    <circle r="51" fill="#0F172A"/>
+    <circle r="35" fill="#E2E8F0"/>
+    <circle r="25" fill="#1E293B"/>
+    <circle r="9" fill="#38BDF8"/>
+    <path d="M-25 0 L25 0 M0 -25 L0 25 M-18 -18 L18 18 M-18 18 L18 -18" stroke="#E2E8F0" stroke-width="4.5"/>
+  </g>
+  <g transform="translate(580,400)">
+    <circle r="51" fill="#0F172A"/>
+    <circle r="35" fill="#E2E8F0"/>
+    <circle r="25" fill="#1E293B"/>
+    <circle r="9" fill="#38BDF8"/>
+    <path d="M-25 0 L25 0 M0 -25 L0 25 M-18 -18 L18 18 M-18 18 L18 -18" stroke="#E2E8F0" stroke-width="4.5"/>
+  </g>
+  <text x="48" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#0F172A" letter-spacing="1.5">HYUNDAI SONATA</text>
+  <text x="48" y="92" font-family="DM Sans, sans-serif" font-size="13" fill="#475569">SmartSense · Biznes Sedan</text>
+</svg>

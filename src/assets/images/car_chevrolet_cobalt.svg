@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgCobalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="62%" stop-color="#F1F5F9"/>
+      <stop offset="63%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="bodyCobalt" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="glassCobalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="shadowCobalt" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgCobalt)"/>
+  <ellipse cx="400" cy="435" rx="280" ry="34" fill="url(#shadowCobalt)"/>
+  <!-- Car body -->
+  <path d="M120 355 C125 320, 155 305, 225 295 L295 235 C330 212, 435 210, 515 232 L610 290 C665 300, 690 322, 692 355 L692 386 C692 396, 680 402, 660 402 L145 402 C125 402, 118 392, 120 355 Z" fill="url(#bodyCobalt)" stroke="#64748B" stroke-width="2"/>
+  <!-- Side crease -->
+  <path d="M185 335 L640 318" stroke="#94A3B8" stroke-width="2" fill="none" opacity="0.65"/>
+  <!-- Windows -->
+  <path d="M248 292 L305 244 C335 225, 415 223, 415 223 L415 292 Z" fill="url(#glassCobalt)"/>
+  <path d="M428 223 C472 225, 505 237, 575 288 L428 292 Z" fill="url(#glassCobalt)"/>
+  <!-- Grille & Headlight -->
+  <path d="M122 336 C125 322, 145 316, 175 320 L165 344 L120 344 Z" fill="#38BDF8" opacity="0.9"/>
+  <path d="M120 350 L158 350 L152 384 L122 380 Z" fill="#1E293B"/>
+  <!-- Tail light -->
+  <path d="M662 308 L690 322 L688 345 L658 338 Z" fill="#EF4444" opacity="0.9"/>
+  <!-- Front & Rear Wheels -->
+  <g transform="translate(230,398)">
+    <circle r="50" fill="#0F172A"/>
+    <circle r="33" fill="#CBD5E1"/>
+    <circle r="24" fill="#334155"/>
+    <circle r="8" fill="#E2E8F0"/>
+    <path d="M-24 0 L24 0 M0 -24 L0 24 M-17 -17 L17 17 M-17 17 L17 -17" stroke="#CBD5E1" stroke-width="4"/>
+  </g>
+  <g transform="translate(575,398)">
+    <circle r="50" fill="#0F172A"/>
+    <circle r="33" fill="#CBD5E1"/>
+    <circle r="24" fill="#334155"/>
+    <circle r="8" fill="#E2E8F0"/>
+    <path d="M-24 0 L24 0 M0 -24 L0 24 M-17 -17 L17 17 M-17 17 L17 -17" stroke="#CBD5E1" stroke-width="4"/>
+  </g>
+  <!-- Subtle snow crystals -->
+  <circle cx="140" cy="110" r="3" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="650" cy="95" r="2.5" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="490" cy="130" r="2" fill="#FFFFFF" opacity="0.6"/>
+  <text x="48" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#334155" letter-spacing="1.5">CHEVROLET COBALT</text>
+  <text x="48" y="92" font-family="DM Sans, sans-serif" font-size="13" fill="#64748B">Qishki shinalar · Ekonom Sedan</text>
+</svg>

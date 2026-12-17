@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgGentra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="62%" stop-color="#1E293B"/>
+      <stop offset="63%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="bodyGentra" x1="0" y1="0" x2="1" y2="0.9">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="glassGentra" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="shadowGentra" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGentra)"/>
+  <ellipse cx="400" cy="438" rx="285" ry="34" fill="url(#shadowGentra)"/>
+  <path d="M118 358 C124 322, 160 302, 232 292 L302 232 C340 212, 448 212, 522 234 L615 292 C666 302, 688 324, 690 356 L688 388 C688 398, 675 403, 656 403 L144 403 C124 403, 116 392, 118 358 Z" fill="url(#bodyGentra)" stroke="#64748B" stroke-width="2"/>
+  <path d="M190 332 L636 320" stroke="#94A3B8" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M254 290 L312 242 C342 224, 418 223, 418 223 L418 290 Z" fill="url(#glassGentra)" stroke="#475569" stroke-width="1"/>
+  <path d="M430 223 C476 225, 510 238, 578 288 L430 290 Z" fill="url(#glassGentra)" stroke="#475569" stroke-width="1"/>
+  <!-- Headlight glow -->
+  <path d="M120 334 C126 320, 148 315, 176 322 L166 344 L118 344 Z" fill="#E0F2FE"/>
+  <path d="M662 310 L688 324 L686 344 L658 338 Z" fill="#F87171"/>
+  <g transform="translate(232,398)">
+    <circle r="49" fill="#020617"/>
+    <circle r="33" fill="#94A3B8"/>
+    <circle r="24" fill="#1E293B"/>
+    <circle r="8" fill="#E2E8F0"/>
+    <path d="M-24 0 L24 0 M0 -24 L0 24 M-17 -17 L17 17 M-17 17 L17 -17" stroke="#94A3B8" stroke-width="4"/>
+  </g>
+  <g transform="translate(572,398)">
+    <circle r="49" fill="#020617"/>
+    <circle r="33" fill="#94A3B8"/>
+    <circle r="24" fill="#1E293B"/>
+    <circle r="8" fill="#E2E8F0"/>
+    <path d="M-24 0 L24 0 M0 -24 L0 24 M-17 -17 L17 17 M-17 17 L17 -17" stroke="#94A3B8" stroke-width="4"/>
+  </g>
+  <circle cx="165" cy="110" r="2.5" fill="#E0F2FE" opacity="0.6"/>
+  <circle cx="630" cy="125" r="3" fill="#E0F2FE" opacity="0.5"/>
+  <text x="48" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC" letter-spacing="1.5">CHEVROLET GENTRA</text>
+  <text x="48" y="92" font-family="DM Sans, sans-serif" font-size="13" fill="#94A3B8">Isitiladigan o'rindiqlar · Shahar sedani</text>
+</svg>
